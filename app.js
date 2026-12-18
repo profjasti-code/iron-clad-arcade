@@ -82,6 +82,7 @@ document.addEventListener('click',e=>{
   get('title').textContent=g.name;get('control').textContent=g.controls||g.tags.join(' · ');get('frame').title=g.name+' game';
   const url=g.url||'games/'+g.id+'/index.html';
   get('openGame').href=url;
+  get('season-open').hidden = g.id !== 'geo-retro-bowl';
   get('player').showModal();get('frame').src=url;
 
  }else if(b.dataset.fav){

@@ -141,18 +141,14 @@
     conflict = false;
   }
 
-  async function request(method, { code, revision, data } = {}) {
-    const headers = {};
-    if (code) headers.Authorization = 'Bearer ' + code;
-    if (revision) headers['If-Match'] = revision;
-    if (data) headers['Content-Type'] = 'application/json';
+  async function exchange(url, method, headers, body, keepalive = false) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(endpoint + '?request=' + crypto.randomUUID(), {
-        method, headers, body: data ? JSON.stringify(data) : undefined,
+      const response = await fetch(url + '?request=' + crypto.randomUUID(), {
+        method, headers, body,
         mode: 'cors', credentials: 'omit', cache: 'no-store',
-        keepalive: method === 'PUT', signal: controller.signal
+        keepalive, signal: controller.signal
       });
       if (!response.ok) {
         const messages = {
@@ -165,12 +161,7 @@
         error.status = response.status;
         throw error;
       }
-      const result = await response.json();
-      if (!validRevision(result.revision) || (method === 'POST' && !validKey(result.code))) {
-        throw new Error('The save service returned an unreadable response. Try again.');
-      }
-      if (method === 'GET') result.data = normalize(result.data, true);
-      return result;
+      return await response.json();
     } catch (error) {
       if (error.name === 'AbortError' || error instanceof TypeError) {
         throw new Error('Could not reach cloud saves. Your progress is still on this device.');
@@ -179,6 +170,40 @@
     } finally {
       clearTimeout(timeout);
     }
+  }
+
+  async function request(method, { code, revision, data } = {}) {
+    const headers = {};
+    if (code) headers.Authorization = 'Bearer ' + code;
+    if (revision) headers['If-Match'] = revision;
+    if (data) headers['Content-Type'] = 'application/json';
+    const result = await exchange(endpoint, method, headers, data ? JSON.stringify(data) : undefined, method === 'PUT');
+    if (!validRevision(result.revision) || (method === 'POST' && !validKey(result.code))) {
+      throw new Error('The save service returned an unreadable response. Try again.');
+    }
+    if (method === 'GET') result.data = normalize(result.data, true);
+    return result;
+  }
+
+  // Season files can exceed the normal profile limit and have an independent revision per slot.
+  function seasonAccess() {
+    const code = currentProfile()?.code;
+    if (!code) return null;
+    const url = new URL('retro-bowl', endpoint).href;
+    const auth = { Authorization: 'Bearer ' + code };
+    function slotUrl(slot) {
+      if (!Number.isInteger(slot) || slot < 1 || slot > 5) throw new Error('Choose a career slot.');
+      return url + '/' + slot;
+    }
+    return {
+      current: () => currentProfile()?.code === code,
+      index: () => exchange(url, 'GET', auth),
+      load: slot => exchange(slotUrl(slot), 'GET', auth),
+      save: (slot, data, revision) => {
+        const precondition = revision ? { 'If-Match': revision } : { 'If-None-Match': '*' };
+        return exchange(slotUrl(slot), 'PUT', { ...auth, ...precondition, 'Content-Type': 'text/plain;charset=UTF-8' }, data);
+      }
+    };
   }
 
   let busy = false;
@@ -410,6 +435,7 @@
   document.addEventListener('visibilitychange', () => tick(!document.hidden));
   el('player').addEventListener('close', () => setTimeout(() => tick(), 100));
   setInterval(() => { if (!document.hidden) tick(Date.now() >= nextCheck); }, 4000);
+  if (typeof setupRetroSeasons === 'function') setupRetroSeasons(seasonAccess, profileKey);
   render();
   tick(true);
 })();

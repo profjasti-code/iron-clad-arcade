@@ -36,3 +36,30 @@
   header nav { flex: 1; justify-content: space-evenly; }
   header nav button { padding-inline: 5px; font-size: 12px; }
 }
+
+#season-open { margin-left: auto; padding: 8px 12px; color: var(--gold); }
+#season-open:not([hidden]) ~ #openGame { margin-left: 0; }
+#season-panel {
+  width: min(32rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem);
+  padding: clamp(18px, 4vw, 28px); box-shadow: 0 22px 80px #0008;
+}
+#season-panel p { color: var(--muted); line-height: 1.45; margin: 10px 0 16px; }
+#season-panel label { display: block; margin: 0 0 6px; font-weight: 600; }
+#season-panel .season-input-label { margin-top: 16px; }
+#season-panel button { padding: 9px 13px; font-weight: 600; }
+#season-panel .cloud-primary { color: #221b10; background: var(--gold); border-color: var(--gold); }
+#season-panel select, #season-panel textarea {
+  color: var(--ink); width: 100%; border-radius: 8px; padding: 9px;
+  background: var(--bg); border: 1px solid var(--line);
+}
+#season-panel textarea { resize: vertical; font: .9rem ui-monospace, monospace; }
+#season-panel input { max-width: 100%; }
+#season-panel #season-status { color: var(--gold); }
+#season-status:empty { display: none; }
+#season-copy-fallback { margin-top: 12px; }
+#season-upload { margin-top: 6px; }
+#season-panel code { overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  #player .dialoghead:has(#season-open:not([hidden])) { flex-wrap: wrap; gap: 8px; }
+  #season-open { font-size: .875rem; padding: 7px 9px; }
+}
