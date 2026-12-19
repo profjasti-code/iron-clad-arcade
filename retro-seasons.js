@@ -110,6 +110,25 @@ function setupRetroSeasons(getAccess, profileKey) {
     panel.showModal();
     refresh();
   });
+  // Keep the current game open while the browser's storage editor shows the previous origin.
+  el('season-legacy').addEventListener('click', () => {
+    const note = el('season-legacy-note');
+    if (!note.hidden) return;
+    const previous = document.createElement('iframe');
+    previous.title = 'Previous Retro Bowl save location';
+    previous.hidden = true;
+    previous.sandbox.add('allow-same-origin');
+    previous.referrerPolicy = 'no-referrer';
+    previous.src = 'https://geodmeeeeee.github.io/crabfish/Retro%20Bowl/';
+    note.after(previous);
+    note.hidden = false;
+    el('season-legacy').setAttribute('aria-expanded', 'true');
+    panel.addEventListener('close', () => {
+      previous.remove();
+      note.hidden = true;
+      el('season-legacy').setAttribute('aria-expanded', 'false');
+    }, { once: true });
+  });
   el('season-sign-in').addEventListener('click', () => el('cloud-open').click());
   el('cloud-panel').addEventListener('close', () => { if (panel.open) refresh(); });
   window.addEventListener('storage', event => {

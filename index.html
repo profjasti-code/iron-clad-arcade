@@ -1,9 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a09"><title>Iron Clad Arcade</title><link rel="stylesheet" href="style.css?v=381755b9"><link rel="stylesheet" href="cloud-saves.css?v=2"></head><body data-view="home">
-<header><a class="identity" href="./"><i aria-hidden="true">I</i><span>Iron Clad Arcade</span></a><nav aria-label="Main navigation"><button data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Settings</button><button data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Main Menu</button><button data-page="all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All Games</button><button id="cloud-open" aria-haspopup="dialog" aria-controls="cloud-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span id="cloud-nav-label">Sign in</span></button></nav><time id="clock"></time></header>
-<main><section id="home"><div class="intro"><h1>Iron Clad Arcade</h1><p id="summary"></p><div class="heroActions"><button data-page="all">Browse all games</button><button data-page="saved">♡ &nbsp; Favorites</button></div></div>
-</section>
-<section id="catalog" hidden><h1 id="heading">All Games</h1><div class="toolbar"><input id="query" type="search" aria-label="Search games" placeholder="Search games…"><select id="genre" aria-label="Filter by genre"><option>All genres</option><option>Arcade</option><option>Puzzle</option></select><button data-page="saved">♡ Favorites</button></div><p id="matches" aria-live="polite"></p><div id="grid"></div></section>
-<section id="settings" hidden><h1>Settings</h1><label>Show local clock<input id="showClock" type="checkbox"></label><label>24-hour time<input id="hours" type="checkbox"></label></section></main><dialog id="player"><div class="dialoghead"><div><b id="title"></b><small id="control"></small></div><button id="season-open" type="button" aria-haspopup="dialog" aria-controls="season-panel" hidden>Season backups</button><a id="openGame" target="_blank" rel="noopener">Open in new tab</a><button class="close" aria-label="Close game">✕</button></div><iframe title="Game" id="frame" allow="autoplay; fullscreen"></iframe></dialog><dialog id="cloud-panel" aria-labelledby="cloud-title">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a09"><title>Iron Clad Arcade</title><link rel="stylesheet" href="style.css?v=library-layout-1"><link rel="stylesheet" href="cloud-saves.css?v=2"></head><body data-view="home">
+<header class="site-header">
+  <a class="identity" href="./" aria-label="Iron Clad Arcade home"><i aria-hidden="true">I</i><span>Iron Clad Arcade</span></a>
+  <nav class="main-nav" aria-label="Main navigation"><button data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Settings</button><button data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Main Menu</button><button data-page="all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All Games</button></nav>
+  <div class="utilities"><time id="clock" aria-label="Local time"></time><button id="cloud-open" aria-haspopup="dialog" aria-controls="cloud-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span id="cloud-nav-label">Sign in</span></button></div>
+</header>
+<main>
+  <section id="home" aria-labelledby="home-title">
+    <div class="intro">
+      <h1 id="home-title"><span class="hero-name">Iron Clad</span> <span class="hero-kind">Arcade</span></h1>
+      <p id="summary"></p>
+      <div class="heroActions"><button type="button" data-page="all">Browse all games</button><button type="button" data-page="saved"><span aria-hidden="true">♡</span> Favorites</button></div>
+    </div>
+  </section>
+  <section id="catalog" hidden aria-labelledby="heading">
+    <div class="catalog-head">
+      <h1 id="heading" tabindex="-1">All Games</h1>
+      <button type="button" id="catalog-switch" class="library-switch" data-page="saved"><span aria-hidden="true">♡</span> Favorites</button>
+    </div>
+    <div class="toolbar">
+      <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="query" type="search" aria-label="Search games" placeholder="Search games…" autocomplete="off"></label>
+      <select id="genre" aria-label="Filter by genre"><option>All genres</option></select>
+    </div>
+    <p id="matches" aria-live="polite" aria-atomic="true"></p>
+    <div id="grid"></div>
+    <nav id="pager" aria-label="Game pages" hidden>
+      <button id="prev-page" type="button" aria-label="Previous page">Previous</button>
+      <label class="page-picker">Page <select id="page-number" aria-label="Go to page"></select> <span id="page-total"></span></label>
+      <button id="next-page" type="button" aria-label="Next page">Next</button>
+    </nav>
+  </section>
+  <section id="settings" hidden aria-labelledby="settings-heading">
+    <h1 id="settings-heading">Settings</h1>
+    <div class="setting-list">
+      <label for="showClock">Show local clock<input id="showClock" type="checkbox" role="switch"></label>
+      <label for="hours">24-hour time<input id="hours" type="checkbox" role="switch"></label>
+    </div>
+  </section>
+</main>
+<dialog id="player"><div class="dialoghead"><div><b id="title"></b><small id="control"></small></div><button id="season-open" type="button" aria-haspopup="dialog" aria-controls="season-panel" hidden>Season backups</button><a id="openGame" target="_blank" rel="noopener">Open in new tab</a><button class="close" aria-label="Close game">✕</button></div><iframe title="Game" id="frame" allow="autoplay; fullscreen"></iframe></dialog><dialog id="cloud-panel" aria-labelledby="cloud-title">
   <div class="cloud-heading">
     <h2 id="cloud-title">Arcade profile</h2>
     <button type="button" class="close" aria-label="Close profile">✕</button>
@@ -62,11 +96,15 @@
   <p id="season-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <details class="cloud-support">
     <summary>How do I transfer a career from this game?</summary>
-    <p>On desktop Chrome or Edge, leave Retro Bowl open at its career selection screen. Open developer tools with <strong>Option + Command + I</strong> on Mac or <strong>Ctrl + Shift + I</strong> on Windows. Choose <strong>Application → Local storage → https://geodmeeeeee.github.io</strong>.</p>
+    <p>On desktop Chrome or Edge, leave Retro Bowl open at its career selection screen. Open developer tools with <strong>Option + Command + I</strong> on Mac or <strong>Ctrl + Shift + I</strong> on Windows. Choose <strong>Application → Local storage → https://geodmeeeeeee.github.io</strong>.</p>
+    <div class="season-legacy">
+      <button type="button" id="season-legacy" aria-expanded="false" aria-controls="season-legacy-note">Find a career from the old game host</button>
+      <p id="season-legacy-note" hidden>In Local storage, select the previous host, <strong>https://geodmeeeeee.github.io</strong>, and copy your old slot’s Value. Restore it under the current host using the steps below.</p>
+    </div>
     <p>The game stores slot 1 under <code>RetroBowl.0.savedata.ini</code>. Slots 2–5 use <code>savedata2.ini</code> through <code>savedata5.ini</code> with the same <code>RetroBowl.0.</code> prefix.</p>
     <p>To back up your career, double-click its <strong>Value</strong> cell and copy all its text. Paste it above, choose a cloud slot, and select <strong>Back up season</strong>.</p>
     <p>To restore on the other device, sign in to the same arcade profile and choose <strong>Copy saved season</strong>. Paste it into the Value for the game slot you want to use. To use an empty slot, double-click a blank row and enter its key and Value. Click outside the cell to save, then close and reopen the game in the arcade.</p>
     <p>Restoring replaces the career in that game slot. Use an empty slot to keep both careers. Applying a backup to this embedded game requires a browser with a local storage editor.</p>
   </details>
 </dialog>
-<script src="catalog.js"></script><script src="app.js?v=season1"></script><script src="retro-seasons.js?v=1"></script><script src="cloud-saves.js?v=2"></script></body></html>
+<script src="catalog.js?v=library-layout-1"></script><script src="app.js?v=library-layout-1"></script><script src="retro-seasons.js?v=2"></script><script src="cloud-saves.js?v=2"></script></body></html>
