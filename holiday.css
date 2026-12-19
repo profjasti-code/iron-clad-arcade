@@ -1,0 +1,60 @@
+.christmas {
+  --bg: #07150f;
+  --panel: #12291e;
+  --line: #345740;
+  --sel: #214431;
+  --muted: #b6ccbc;
+  --gold: #f3cc77;
+  --ink: #faf9ed;
+}
+.christmas body { background: radial-gradient(ellipse at 50% 0%, #17422c, var(--bg) 46rem); }
+.christmas body[data-view="home"] {
+  background: radial-gradient(ellipse at center, #04130ee6, #07271985 65%, #06140dc9),
+    #173f2c url("art/gold-waves.webp") center / cover no-repeat;
+  background-blend-mode: normal, screen;
+}
+.christmas .main-nav, .christmas #cloud-open, .christmas .heroActions button + button {
+  border-color: #497658; background: #091d14f2;
+}
+.christmas .main-nav button[aria-current] { color: #fff2dd; background: #782c34; border-color: #b55b57; }
+.christmas .game { background: var(--panel); }
+.christmas .game:hover, .christmas #cloud-open:hover, .christmas .heroActions button + button:hover {
+  border-color: var(--gold); background: var(--sel);
+}
+.christmas .setting-list input:checked { background: #52805a; border-color: #93bc8e; }
+.christmas .setting-list input:checked::before { background: var(--ink); }
+.snow, .lights { display: none; pointer-events: none; }
+.christmas .snow { display: block; position: fixed; inset: 0; overflow: hidden; }
+.christmas main, .christmas .site-header { position: relative; }
+.snow div {
+  position: absolute; top: -100vh; width: 2px; height: 2px; border-radius: 50%;
+  color: #fff9; animation: drift 30s linear infinite;
+}
+.snow div:nth-child(n+3) { width: 3px; height: 3px; animation-duration: 21s; color: #fffc; }
+.snow div:nth-child(n+5) { width: 4px; height: 4px; filter: blur(.65px); animation-duration: 14s; color: #fff9; }
+.snow div:nth-child(even) { top: 0; }
+@keyframes drift { to { transform: translateY(100vh); } }
+.christmas .lights { display: flex; margin: -2px 13px 0; height: 39px; }
+.lights i {
+  flex: 1; height: 23px; position: relative; border-bottom: 2px solid #517459;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%; color: #ff5968;
+}
+.lights i:nth-child(3n+2) { color: #67ef99; }
+.lights i:nth-child(3n) { color: #ffcf62; }
+.lights i::before, .lights i::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+}
+.lights i::before { top: 20px; height: 7px; width: 8px; background: #537151; border-radius: 2px; }
+.lights i::after {
+  top: 26px; width: 10px; height: 15px; border-radius: 40% 40% 60% 60%;
+  background: radial-gradient(circle at 33% 30%, #fff 3%, transparent 30%), currentColor;
+  box-shadow: 0 0 9px currentColor, 0 0 20px currentColor;
+  animation: glimmer var(--speed) ease-in-out infinite alternate;
+}
+@keyframes glimmer { from { opacity: .62; } }
+body:has(dialog[open]) :is(.snow div, .lights i)::after,
+body:has(dialog[open]) .snow div { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .christmas .snow { display: none; }
+  .lights i::after { animation: none; }
+}
